@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Battle Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #111;
+            color: white;
+        }
+
+        .game-container {
+            margin-top: 50px;
+        }
+
+        .health {
+            font-size: 20px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .attack {
+            background-color: red;
+            color: white;
+        }
+
+        .heal {
+            background-color: green;
+            color: white;
+        }
+
+        #log {
+            margin-top: 20px;
+            min-height: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🔥 Number Battle Game 🔥</h1>
+
+    <div class="game-container">
+        <div class="health">Your Health: <span id="playerHealth">50</span></div>
+        <div class="health">Computer Health: <span id="computerHealth">50</span></div>
+
+        <button class="attack" onclick="playerAttack()">Attack</button>
+        <button class="heal" onclick="playerHeal()">Heal</button>
+
+        <div id="log"></div>
+    </div>
+
+    <script>
+        let playerHealth = 50;
+        let computerHealth = 50;
+
+        function updateUI() {
+            document.getElementById("playerHealth").innerText = playerHealth;
+            document.getElementById("computerHealth").innerText = computerHealth;
+        }
+
+        function logMessage(message) {
+            document.getElementById("log").innerHTML = message;
+        }
+
+        function random(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function playerAttack() {
+            let damage = random(5, 15);
+            computerHealth -= damage;
+            logMessage("You attacked for " + damage + " damage!");
+
+            if (computerHealth <= 0) {
+                computerHealth = 0;
+                updateUI();
+                alert("🏆 You Win!");
+                return;
+            }
+
+            computerTurn();
+            updateUI();
+        }
+
+        function playerHeal() {
+            let heal = random(5, 10);
+            playerHealth += heal;
+            logMessage("You healed for " + heal + " health!");
+
+            computerTurn();
+            updateUI();
+        }
+
+        function computerTurn() {
+            let choice = Math.random() < 0.5 ? "attack" : "heal";
+
+            if (choice === "attack") {
+                let damage = random(5, 15);
+                playerHealth -= damage;
+                logMessage("Computer attacked for " + damage + " damage!");
+
+                if (playerHealth <= 0) {
+                    playerHealth = 0;
+                    updateUI();
+                    alert("💀 You Lose!");
+                }
+            } else {
+                let heal = random(5, 10);
+                computerHealth += heal;
+                logMessage("Computer healed for " + heal + " health!");
+            }
+        }
+
+        updateUI();
+    </script>
+
+</body>
+</html>
